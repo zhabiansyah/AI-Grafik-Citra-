@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Image Grafik Citra — Professional</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div id="loadingOverlay">
+        <div class="loading-box">
+            <div class="spinner-border text-primary" role="status" style="width: 3.5rem; height: 3.5rem; color: #a855f7 !important;"></div>
+            <h4 class="mt-4 fw-bold" style="color: #2d3748;">Memproses Gambar...</h4>
+            <p class="text-muted mb-0">AI sedang bekerja, mohon tunggu sebentar.</p>
+        </div>
+    </div>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1><i class="fa-solid fa-wand-magic-sparkles me-2"></i>AI Image Grafik Citra</h1>
+            <p>Tingkatkan Kualitas & Olah Citra Digital Anda dengan Kecerdasan Buatan</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="main-card">
+                    <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fa-regular fa-image me-2"></i>Pilih Gambar</label>
+                            <input class="form-control" type="file" name="image" id="imageInput" accept="image/*" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label"><i class="fa-solid fa-sliders me-2"></i>Metode Pengolahan</label>
+                            <select name="method" class="form-select" required>
+                                <option value="realesrgan">✨ AI Enhancement (Real-ESRGAN)</option>
+                                <option value="brightness">☀️ Brightness Adjustment</option>
+                                <option value="simple_contrast">🌗 Simple Contrast</option>
+                                <option value="contrast_stretching">📈 Contrast Stretching</option>
+                                <option value="negative">🎞️ Negative Image</option>
+                                <option value="biner">⬛ Biner Image (Thresholding)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom w-100">
+                            Proses Sekarang <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        {% if uploaded or result %}
+        <section class="row mt-5 pt-3 pb-5">
+            <div class="col-md-6 mb-4">
+                <div class="result-container text-center">
+                    <h5 class="badge-title"><i class="fa-solid fa-clock-rotate-left me-1"></i> Original</h5>
+                    <img src="{{ uploaded }}" class="preview" alt="Gambar Asli">
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="result-container text-center" style="border: 2px solid #a855f7;">
+                    <h5 class="badge-title" style="background: #a855f7; color: white;">
+                        <i class="fa-solid fa-check-double me-1"></i> Hasil (Enhanced)
+                    </h5>
+                    <img src="{{ result }}" class="preview" alt="Gambar Hasil">
+                    
+                    <div class="mt-4">
+                        <a href="{{ result }}" download class="btn btn-custom px-4 rounded-pill">
+                            <i class="fa-solid fa-download me-2"></i> Download Hasil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <footer class="text-center text-muted py-4 mt-4 border-top">
+            <p class="mb-0">Built with OpenCV & Real-ESRGAN • &copy; {{ "now" | date("%Y") }}</p>
+        </footer>
+    </main>
+
+    <script>
+        // Aktifkan loading saat form dikirim
+        document.getElementById('uploadForm').addEventListener('submit', function() {
+            document.getElementById('loadingOverlay').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
